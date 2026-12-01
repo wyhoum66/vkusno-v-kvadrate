@@ -1,0 +1,483 @@
+/*! Felidae by Daria Kazakova, HSE Fonts — https://design.hse.ru/lab/hsefonts */
+@font-face {
+  font-family: Felidae;
+  src: url('./assets/Felidae.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Five Cyrillic glyphs with their touching contours merged. */
+@font-face {
+  font-family: 'Felidae Slogan';
+  src: url('./assets/felidae-slogan.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0433-0434, U+043A, U+043D, U+0442;
+}
+
+:root {
+  --milk: #f0ebdf;
+  --olive: #535b36;
+  --forest: #303b25;
+  --graphite: #24251e;
+  --header-bg: var(--milk);
+  --header-ink: #3c2b21;
+  --header-height: clamp(4.5rem, 5.2vw, 5.5rem);
+  --gutter: clamp(16px, 4vw, 72px);
+  --content-max: 1760px;
+  color: var(--graphite);
+  background: var(--milk);
+  font-family: 'Geologica Variable', system-ui, sans-serif;
+  font-weight: 400;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+main:focus {
+  outline: none;
+}
+
+main {
+  scroll-margin-top: var(--header-height);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 3;
+  top: 0.75rem;
+  left: var(--gutter);
+  padding: 0.75rem 1rem;
+  background: var(--header-bg);
+  color: var(--header-ink);
+  clip-path: inset(50%);
+}
+
+.skip-link:focus {
+  clip-path: none;
+}
+
+.site-header {
+  position: fixed;
+  z-index: 2;
+  inset: 0 0 auto;
+  border-bottom: 1px solid rgb(240 235 223 / 24%);
+  background-color: rgb(36 37 30 / 34%);
+  color: var(--milk);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease;
+}
+
+.site-header:not(.site-header--solid):is(:hover, :focus-within) {
+  border-bottom-color: var(--header-bg);
+  background-color: var(--header-bg);
+  color: var(--header-ink);
+}
+
+.site-header--over-content {
+  border-bottom-color: rgb(83 91 54 / 22%);
+  background-color: rgb(240 235 223 / 82%);
+  color: var(--header-ink);
+}
+
+.site-header--solid {
+  position: sticky;
+  border-bottom-color: #ded5c1;
+  background-color: var(--header-bg);
+  color: var(--header-ink);
+}
+
+.site-header__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: var(--header-height);
+  max-width: calc(var(--content-max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  gap: clamp(1.25rem, 3vw, 3rem);
+}
+
+.site-header__brand {
+  display: block;
+  width: clamp(6.5rem, 8.25vw, 8.5rem);
+  aspect-ratio: 384 / 162;
+  justify-self: start;
+}
+
+.site-header__brand::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  mask: url('./assets/logo.png') center / contain no-repeat;
+  content: '';
+}
+
+.site-header__navigation {
+  display: contents;
+}
+
+.site-header__mobile-controls {
+  display: none;
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3.5rem);
+}
+
+.site-header__link {
+  position: relative;
+  padding-block: 0.35em;
+  white-space: nowrap;
+}
+
+.site-header__link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.12em;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 230ms ease;
+}
+
+.site-header__link:hover::after,
+.site-header__link:focus-visible::after,
+.site-header__link[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+.site-header__contacts {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: clamp(0.875rem, 1.3vw, 1.5rem);
+}
+
+.site-header__messengers {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 0.8vw, 0.9375rem);
+}
+
+.site-header__messenger {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.76;
+}
+
+a.site-header__messenger:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+.site-header__messenger svg {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+.site-header__order {
+  padding: 0.5rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+}
+
+@media (max-width: 60rem) {
+  :root { --header-height: 4.5rem; }
+
+  .site-header__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+  }
+
+  .site-header__brand {
+    width: clamp(5.25rem, 24vw, 7rem);
+  }
+
+  .site-header__mobile-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .site-header__order {
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .site-header__toggle {
+    position: relative;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .site-header__toggle span,
+  .site-header__toggle span::before,
+  .site-header__toggle span::after {
+    position: absolute;
+    width: 1.3rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .site-header__toggle span::before,
+  .site-header__toggle span::after {
+    inset: 0;
+    content: '';
+    transform: translateY(var(--line-offset));
+  }
+
+  .site-header__toggle span::before { --line-offset: -6px; }
+  .site-header__toggle span::after { --line-offset: 6px; }
+
+  .site-header[data-menu-open='true'] {
+    background-color: var(--header-bg);
+    color: var(--header-ink);
+    transition: none;
+  }
+
+  .site-header[data-menu-open='true'] .site-header__toggle span {
+    background: transparent;
+  }
+
+  .site-header[data-menu-open='true'] .site-header__toggle span::before { transform: rotate(45deg); }
+  .site-header[data-menu-open='true'] .site-header__toggle span::after { transform: rotate(-45deg); }
+
+  .site-header__navigation {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    max-height: calc(100dvh - var(--header-height));
+    overflow: auto;
+    padding: 0.5rem var(--gutter) 0.75rem;
+    border-block: 1px solid #ded5c1;
+    background-color: var(--header-bg);
+    color: var(--header-ink);
+    box-shadow: 0 0.5rem 1rem rgb(36 37 30 / 12%);
+  }
+
+  .site-header[data-menu-open='true'] .site-header__navigation {
+    display: block;
+  }
+
+  .site-header__nav {
+    display: grid;
+    justify-content: stretch;
+    gap: 0;
+    font-size: 0.9375rem;
+  }
+
+  .site-header__link {
+    display: flex;
+    min-height: 2.875rem;
+    align-items: center;
+    padding-inline: 0.5rem;
+  }
+
+  .site-header__link + .site-header__link {
+    border-top: 1px solid #ded5c1;
+  }
+
+  .site-header__link::after {
+    display: none;
+  }
+
+  .site-header__link[aria-current='page'] {
+    color: var(--forest);
+    font-weight: 650;
+  }
+
+  .site-header__contacts {
+    justify-self: stretch;
+    margin-block-start: 0.25rem;
+    padding-block-start: 0.35rem;
+    border-top: 1px solid #ded5c1;
+  }
+
+  .site-header__contacts .site-header__order {
+    display: none;
+  }
+
+  .site-header__messenger {
+    width: 2.75rem;
+    height: 2.75rem;
+    justify-content: center;
+  }
+}
+
+.hero__scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  padding-block-start: var(--header-height);
+  overflow: clip;
+  isolation: isolate;
+  background: var(--forest);
+  color: var(--milk);
+}
+
+.hero__image,
+.hero__scene::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.hero__scene::before {
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse 67% 49% at 50% 54%,
+      rgb(16 11 7 / 45%),
+      rgb(16 11 7 / 32%) 45%,
+      transparent 94%
+    ),
+    rgb(29 25 14 / 46%);
+  content: '';
+}
+
+.hero__copy {
+  --line-gap: clamp(0.875rem, 2.4svh, 1.625rem);
+  display: grid;
+  justify-items: center;
+  gap: var(--line-gap);
+  width: 100%;
+  padding-inline: var(--gutter);
+  font-family: Felidae, Georgia, serif;
+  font-size: clamp(2.125rem, min(10.4vw, 18svh), 12.5rem);
+  font-weight: 400;
+  font-kerning: none;
+  letter-spacing: 0.044em;
+  text-align: center;
+  text-shadow:
+    0 1px 3px rgb(13 9 6 / 90%),
+    0 4px 10px rgb(13 9 6 / 78%),
+    0 8px 24px rgb(13 9 6 / 62%);
+}
+
+.hero__title {
+  display: grid;
+  justify-items: center;
+  gap: var(--line-gap);
+  margin: 0;
+  font: inherit;
+}
+
+.hero__line {
+  display: grid;
+  justify-items: center;
+}
+
+.hero__line-text {
+  display: block;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hero__title .hero__line-text {
+  -webkit-text-stroke: 0.0065em currentColor;
+}
+
+/* Felidae leaves different amounts of space above and below these glyphs. */
+.hero__title .hero__line:first-child .hero__line-text {
+  margin-block: -0.04em -0.24em;
+}
+
+.hero__title .hero__line:nth-child(2) .hero__line-text {
+  margin-block: -0.05em -0.12em;
+}
+
+.hero__tagline {
+  margin: 0;
+  font-size: 0.66em;
+}
+
+.hero__tagline .hero__line-text {
+  display: grid;
+  min-height: 1em;
+  align-items: center;
+  margin-block: -0.24em 0.01em;
+}
+
+.hero__tagline-text {
+  font-family: 'Felidae Slogan', Felidae, Georgia, serif;
+  font-size: 0.8em;
+}
+
+@media (max-width: 48rem) {
+  .hero__image {
+    object-position: 55% bottom;
+  }
+
+  .hero__copy {
+    --line-gap: clamp(0.75rem, 2svh, 1.125rem);
+    font-size: clamp(2.375rem, 14vw, 5rem);
+  }
+
+  .hero__tagline-text {
+    font-size: clamp(1rem, 5.3vw, 1.65rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .site-header,
+  .site-header__link::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,12 @@
+[
+  [
+    { "id": "breakfasts", "name": "Завтраки" },
+    { "id": "bruschetta-salads", "name": "Брускетты и салаты" },
+    { "id": "hot-kids", "name": "Горячие блюда и детское меню" }
+  ],
+  [
+    { "id": "coffee-tea", "name": "Кофе и Чай" },
+    { "id": "signature-drinks", "name": "Авторские напитки" },
+    { "id": "smoothies", "name": "Смузи и милкшейки" }
+  ]
+]

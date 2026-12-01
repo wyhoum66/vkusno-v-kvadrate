@@ -1,0 +1,71 @@
+@font-face {
+  font-family: 'Felidae About';
+  src: url('./assets/felidae-about.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0438-0439, U+0440;
+}
+
+.about-page {
+  padding-block: clamp(2.5rem, 6svh, 5rem) clamp(3rem, 8vw, 8rem);
+  color: var(--forest);
+}
+
+.about-page .about-page__brand {
+  width: clamp(10rem, 18vw, 20rem);
+  margin-inline: auto;
+  margin-block-end: clamp(2.5rem, 6vw, 6rem);
+}
+
+.about-page__story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 7rem);
+}
+
+.about-page__copy {
+  justify-self: center;
+  max-width: 60ch;
+}
+
+.about-page__copy h1 {
+  font-family: 'Felidae About', 'Felidae Slogan', Felidae, Georgia, serif;
+  font-size: clamp(2.75rem, 5vw, 5.75rem);
+  font-synthesis: none;
+  letter-spacing: 0.065em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.about-page__copy h1 + p {
+  margin-block-start: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.about-page__copy p {
+  margin: 1rem 0 0;
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.about-page__photo {
+  display: block;
+  justify-self: center;
+  width: min(100%, 426px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 0.875rem;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+@media (max-width: 48rem) {
+  .about-page {
+    padding-block: 2rem 3rem;
+  }
+
+  .about-page__story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

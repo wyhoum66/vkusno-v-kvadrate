@@ -1,0 +1,234 @@
+.decorated-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.decorative-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.decorative-backdrop__piece {
+  position: absolute;
+  display: block;
+  height: auto;
+  pointer-events: none;
+  transform: rotate(var(--angle, 0deg));
+}
+
+.decorative-backdrop--intro [data-piece='branch'] {
+  --angle: 30deg;
+  top: -3%;
+  left: -3.2rem;
+  width: clamp(8rem, 19vw, 22rem);
+  opacity: 0.13;
+}
+
+.decorative-backdrop--intro [data-piece='beans'] {
+  --angle: -32deg;
+  top: 14%;
+  right: max(-1rem, 1.5vw);
+  width: clamp(4.5rem, 8vw, 10rem);
+  opacity: 0.24;
+}
+
+.decorative-backdrop--about [data-piece='berries'] {
+  --angle: -30deg;
+  top: -5rem;
+  right: -1.5rem;
+  width: clamp(9rem, 18vw, 20rem);
+  opacity: 0.15;
+}
+
+.decorative-backdrop--about [data-piece='arches'] {
+  --angle: 28deg;
+  bottom: -7rem;
+  left: -5rem;
+  width: clamp(11rem, 22vw, 24rem);
+  opacity: 0.2;
+}
+
+.decorative-backdrop--story [data-piece='arches'] {
+  --angle: 15deg;
+  top: 6%;
+  right: -3rem;
+  width: clamp(12rem, 26vw, 33rem);
+  opacity: 0.26;
+  filter: brightness(1.7);
+}
+
+.decorative-backdrop--story [data-piece='shapes'] {
+  --angle: 19deg;
+  right: 12%;
+  bottom: -7rem;
+  width: clamp(17rem, 36vw, 38rem);
+  opacity: 0.22;
+  filter: brightness(1.45);
+}
+
+.decorative-backdrop--paper {
+  background: url('./assets/decor/paper.webp') center / 43rem auto repeat;
+}
+
+.decorative-backdrop--paper [data-piece='berries'] {
+  --angle: -42deg;
+  top: -5rem;
+  right: -2.5rem;
+  width: clamp(9rem, 17vw, 21rem);
+  opacity: 0.17;
+}
+
+.decorative-backdrop--paper [data-piece='shapes'] {
+  --angle: -14deg;
+  bottom: -45%;
+  left: -3rem;
+  width: clamp(14rem, 30vw, 32rem);
+  opacity: 0.15;
+}
+
+.decorative-backdrop--visit [data-piece='circle'] {
+  --angle: 35deg;
+  top: -8rem;
+  right: -6rem;
+  width: clamp(13rem, 25vw, 27rem);
+  opacity: 0.24;
+}
+
+.decorative-backdrop--visit [data-piece='beans'] {
+  --angle: 37deg;
+  bottom: -1.75rem;
+  left: -1.25rem;
+  width: clamp(5.5rem, 8vw, 9.5rem);
+  opacity: 0.20;
+}
+
+.decorative-backdrop--footer [data-piece='branch'] {
+  --angle: -32deg;
+  right: max(-2rem, calc((100% - var(--content-max)) / 2 - 3rem));
+  bottom: -7rem;
+  width: clamp(13rem, 24vw, 23rem);
+  opacity: 0.16;
+  filter: brightness(1.55);
+}
+
+.decorative-backdrop--menu [data-piece='berries'] {
+  --angle: -38deg;
+  top: -3rem;
+  right: -3.5rem;
+  width: clamp(10rem, 16vw, 20rem);
+  opacity: 0.12;
+}
+
+.decorative-backdrop--menu [data-piece='arches'] {
+  --angle: 27deg;
+  top: clamp(36rem, 48vw, 60rem);
+  right: -5rem;
+  width: clamp(10rem, 19vw, 24rem);
+  opacity: 0.16;
+}
+
+.decorative-backdrop--menu [data-piece='beans'] {
+  --angle: 73deg;
+  right: -1rem;
+  bottom: 1.5rem;
+  width: clamp(4.25rem, 7vw, 8rem);
+  opacity: 0.18;
+}
+
+.menu-category-page {
+  --flower-edge: -2.75rem;
+  --arch-edge: -4.5rem;
+  --bean-edge: -0.75rem;
+}
+
+.decorative-backdrop--menu-category [data-piece='berries'] {
+  --angle: var(--flower-angle, -32deg);
+  inset: var(--flower-inset);
+  width: clamp(8rem, 16vw, 19rem);
+  opacity: 0.14;
+}
+
+.decorative-backdrop--menu-category [data-piece='arches'] {
+  --angle: var(--arch-angle, 22deg);
+  inset: var(--arch-inset);
+  width: clamp(9rem, 20vw, 24rem);
+  opacity: 0.19;
+}
+
+.decorative-backdrop--menu-category [data-piece='beans'] {
+  --angle: var(--bean-angle, 28deg);
+  inset: var(--bean-inset);
+  width: clamp(4.5rem, 7vw, 8rem);
+  opacity: 0.21;
+}
+
+[data-menu-group='breakfasts'] {
+  --flower-inset: -3rem auto auto var(--flower-edge);
+  --flower-angle: 26deg;
+  --arch-inset: auto var(--arch-edge) -4rem auto;
+  --bean-inset: clamp(11rem, 18vw, 20rem) var(--bean-edge) auto auto;
+}
+
+[data-menu-group='bruschetta-salads'] {
+  --flower-inset: clamp(12rem, 22vw, 25rem) var(--flower-edge) auto auto;
+  --arch-inset: auto auto -5rem var(--arch-edge);
+  --arch-angle: -28deg;
+  --bean-inset: 4.5rem auto auto var(--bean-edge);
+  --bean-angle: -40deg;
+}
+
+[data-menu-group='hot-kids'] {
+  --flower-inset: -1.5rem var(--flower-edge) auto auto;
+  --arch-inset: clamp(19rem, 36vw, 45rem) auto auto var(--arch-edge);
+  --arch-angle: -16deg;
+  --bean-inset: auto auto 2rem var(--bean-edge);
+  --bean-angle: 58deg;
+}
+
+[data-menu-group='coffee-tea'] {
+  --flower-inset: clamp(13rem, 21vw, 24rem) auto auto var(--flower-edge);
+  --flower-angle: 34deg;
+  --arch-inset: 33% var(--arch-edge) auto auto;
+  --bean-inset: 4rem var(--bean-edge) auto auto;
+  --bean-angle: -20deg;
+}
+
+[data-menu-group='signature-drinks'] {
+  --flower-inset: clamp(9rem, 16vw, 17rem) var(--flower-edge) auto auto;
+  --flower-angle: -54deg;
+  --arch-inset: 2rem auto auto var(--arch-edge);
+  --arch-angle: -24deg;
+  --bean-inset: auto var(--bean-edge) 3rem auto;
+  --bean-angle: 65deg;
+}
+
+[data-menu-group='smoothies'] {
+  --flower-inset: auto auto -2rem var(--flower-edge);
+  --flower-angle: 19deg;
+  --arch-inset: -4rem var(--arch-edge) auto auto;
+  --arch-angle: 42deg;
+  --bean-inset: clamp(10rem, 15vw, 16rem) auto auto var(--bean-edge);
+  --bean-angle: -14deg;
+}
+
+@media (max-width: 48rem) {
+  .decorative-backdrop--intro [data-piece='branch'] { left: -4rem; top: 9%; }
+  .decorative-backdrop--intro [data-piece='beans'] { right: -1.65rem; top: 5%; }
+  .decorative-backdrop--about [data-piece='berries'] { top: -4rem; right: -3.5rem; }
+  .decorative-backdrop--about [data-piece='arches'] { bottom: -4.5rem; left: -6rem; }
+  .decorative-backdrop--story [data-piece='arches'] { top: auto; bottom: 16%; right: -4.5rem; }
+  .decorative-backdrop--story [data-piece='shapes'] { right: -5rem; }
+  .decorative-backdrop--paper [data-piece='berries'] { top: -3rem; right: -2rem; }
+  .decorative-backdrop--paper [data-piece='shapes'] { bottom: -4.5rem; }
+  .decorative-backdrop--visit [data-piece='circle'] { right: -6.5rem; }
+  .decorative-backdrop--footer [data-piece='branch'] { right: -5rem; bottom: -4rem; }
+  .decorative-backdrop--menu [data-piece='berries'] { right: -4rem; }
+  .menu-category-page {
+    --flower-edge: -3.5rem;
+    --arch-edge: -4.75rem;
+    --bean-edge: -1.5rem;
+  }
+}

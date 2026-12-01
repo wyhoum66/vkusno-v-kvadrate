@@ -1,0 +1,283 @@
+.menu-page {
+  --menu-rule: #c6bba3;
+  --menu-card-width: clamp(14.5rem, 20.25vw, 18.5rem);
+  --menu-card-gap: clamp(1.125rem, 1.8vw, 2rem);
+  max-width: calc(var(--content-max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 5svh, 4.5rem) var(--gutter) clamp(3rem, 8svh, 7rem);
+}
+
+.menu-category-page {
+  min-height: calc(100svh - var(--header-height) - 1px);
+  background-color: var(--milk);
+}
+
+.menu-page--index {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--header-height) - 1px);
+  padding-block-end: clamp(1.5rem, 5svh, 3.75rem);
+}
+
+.menu-intro__title {
+  margin: 0;
+  color: var(--forest);
+  font-family: 'Felidae Slogan', Felidae, Georgia, serif;
+  font-weight: 400;
+  font-kerning: none;
+  letter-spacing: 0.045em;
+  font-size: clamp(4.5rem, 9.2vw, 10.25rem);
+  line-height: 0.8;
+}
+
+.menu-index {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(min-content, 1fr));
+  column-gap: clamp(1rem, 5vw, 5rem);
+  row-gap: clamp(0.75rem, 2svh, 1.25rem);
+  margin-block-start: clamp(1.25rem, 3svh, 2.5rem);
+  padding-block-end: 0.75rem;
+  border-bottom: 1px solid var(--menu-rule);
+}
+
+.menu-index__column {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.menu-index__column > li {
+  max-width: 100%;
+}
+
+.menu-index .menu-index__link {
+  font-size: clamp(0.8rem, 1.6vw, 1.875rem);
+}
+
+.menu-index__link {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding-block: 0.12em 0.66em;
+  color: #626751;
+  font-family: 'Unbounded Variable', 'Geologica Variable', system-ui, sans-serif;
+  font-size: clamp(0.8rem, 1.4vw, 1.5rem);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-wrap: balance;
+  transition: color 230ms ease;
+}
+
+.menu-index__link::before,
+.menu-index__link::after {
+  position: absolute;
+  height: 1px;
+  background-color: currentColor;
+  content: '';
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 280ms ease;
+}
+
+.menu-index__link::before {
+  inset: auto 0 0.4em;
+}
+
+.menu-index__link::after {
+  inset: auto 15% 0.12em;
+  opacity: 0.72;
+}
+
+.menu-index__link:is(:hover, :focus-visible, :active) {
+  color: var(--graphite);
+}
+
+.menu-index__link:is(:hover, :focus-visible, :active)::before,
+.menu-index__link:is(:hover, :focus-visible, :active)::after {
+  transform: scaleX(1);
+}
+
+.menu-page__back {
+  display: inline-block;
+  margin-block-end: 1.25rem;
+  color: var(--forest);
+}
+
+.menu-category {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+.menu-group__title + .menu-category {
+  margin-block-start: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.menu-category + .menu-category {
+  margin-block-start: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.menu-group__title,
+.menu-category__title {
+  margin: 0;
+  color: var(--forest);
+  font-synthesis: none;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.menu-group__title {
+  font-family: 'Unbounded Variable', 'Geologica Variable', system-ui, sans-serif;
+  font-size: clamp(1.625rem, 3.5vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.menu-category__title {
+  font-family: 'Felidae Slogan', Felidae, Georgia, serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 1.3;
+}
+
+.menu-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--menu-card-gap);
+  max-width: calc(4 * var(--menu-card-width) + 3 * var(--menu-card-gap));
+  margin: clamp(1.1rem, 2.7svh, 2rem) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-card {
+  flex: 0 0 min(100%, var(--menu-card-width));
+  min-width: 0;
+}
+
+.menu-card__media {
+  aspect-ratio: 1;
+  overflow: clip;
+  border-radius: 0.875rem;
+  background-color: #ded5c1;
+}
+
+.menu-card__media--placeholder {
+  display: grid;
+  place-items: center;
+}
+
+.menu-card__media--placeholder::before {
+  width: clamp(5rem, 35%, 9rem);
+  aspect-ratio: 384 / 162;
+  background-color: var(--olive);
+  mask: url('./assets/logo.png') center / contain no-repeat;
+  opacity: 0.42;
+  content: '';
+}
+
+.menu-card__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-card__name {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.menu-card__price {
+  margin: 0.325rem 0 0;
+  color: #675d4c;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 48rem) {
+  .menu-page--index {
+    padding-block: 2rem;
+  }
+
+  .menu-index {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+
+  .menu-index__column {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-index__column > li {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    border-top: 1px solid var(--menu-rule);
+  }
+
+  .menu-index .menu-index__link {
+    display: grid;
+    width: 100%;
+    min-height: 3.25rem;
+    align-items: center;
+    padding: 0.65rem 0.5rem;
+    font-size: clamp(0.8rem, 3.6vw, 1rem);
+  }
+
+  .menu-index .menu-index__link::before { inset-inline: 12%; }
+  .menu-index .menu-index__link::after { inset-inline: 25%; }
+
+  .menu-page__back {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+}
+
+@media (max-width: 37.5rem) {
+  .menu-page {
+    --menu-card-gap: 0.75rem;
+  }
+
+  .menu-cards {
+    row-gap: 1rem;
+  }
+
+  .menu-card {
+    flex-basis: calc((100% - var(--menu-card-gap)) / 2);
+  }
+
+  .menu-card__media {
+    border-radius: 0.65rem;
+  }
+
+  .menu-card__name,
+  .menu-card__price {
+    font-size: clamp(0.8125rem, 3.6vw, 0.9375rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-index__link,
+  .menu-index__link::before,
+  .menu-index__link::after {
+    transition: none;
+  }
+}
